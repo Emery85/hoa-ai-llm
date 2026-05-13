@@ -1,6 +1,6 @@
 # 🏘️ HOA AI Assistant
 
-A local Retrieval-Augmented Generation (RAG) system that allows HOA members to query their community's governing documents and receive cited, referenced answers. The system runs entirely on a local machine — governing documents and their derived embeddings never leave the host.
+A Retrieval-Augmented Generation (RAG) system that allows HOA members to query their community's governing documents and receive cited, referenced answers. Document storage, embeddings, and retrieval run locally — governing documents and their derived vector embeddings never leave the host. LLM inference is handled by the Groq API, which receives retrieved document excerpts as part of each query. See [Security](SECURITY.md) for full data flow details.
 
 ---
 
