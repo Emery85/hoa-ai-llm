@@ -1,0 +1,58 @@
+# =============================================================
+# HOA AI Assistant — .gitignore
+# =============================================================
+
+# -------------------------------------------------------------------
+# Credentials and secrets — NEVER commit
+# -------------------------------------------------------------------
+.env
+
+# -------------------------------------------------------------------
+# HOA governing documents — NEVER commit
+# Source PDFs and OCR-processed copies are confidential HOA property.
+# -------------------------------------------------------------------
+documents/
+documents_ocr/
+
+# -------------------------------------------------------------------
+# Vector database — NEVER commit
+# ChromaDB embeddings are derived from confidential governing documents.
+# Committing embeddings is equivalent to committing the source documents.
+# -------------------------------------------------------------------
+vectordb/
+
+# -------------------------------------------------------------------
+# Python environment
+# -------------------------------------------------------------------
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# -------------------------------------------------------------------
+# Logs — may contain query history or retrieved document excerpts
+# -------------------------------------------------------------------
+*.log
+logs/
+
+# -------------------------------------------------------------------
+# OS and editor artifacts
+# -------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# -------------------------------------------------------------------
+# Downloads folder (local only)
+# -------------------------------------------------------------------
+Downloads/

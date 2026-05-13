@@ -1,0 +1,23 @@
+# HOA AI Assistant — Direct Dependencies
+# These are the packages this project directly imports or requires.
+# For exact pinned versions of all transitive dependencies, see requirements.txt.
+#
+# Install with: pip install -r requirements-core.txt
+# Or for exact reproducibility: pip install -r requirements.txt
+
+# --- Core application ---
+gradio                    # Web UI
+langchain                 # RAG orchestration
+langchain-community       # PyPDFLoader
+langchain-chroma          # ChromaDB vector store integration
+langchain-groq            # Groq LLM integration
+langchain-huggingface     # HuggingFace embeddings integration
+langchain-text-splitters  # Document chunking
+sentence-transformers     # Local embedding model (all-MiniLM-L6-v2)
+chromadb                  # Local vector database
+groq                      # Groq API client
+python-dotenv             # .env file loading
+
+# --- Document processing ---
+pypdf                     # PDF loading and text extraction
+ocrmypdf                  # OCR for scanned/image-only PDFs (also requires Tesseract on PATH)
