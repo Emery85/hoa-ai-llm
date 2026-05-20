@@ -18,6 +18,9 @@ chromadb                  # Local vector database
 groq                      # Groq API client
 python-dotenv             # .env file loading
 
+# --- Testing ---
+pytest                    # Unit test runner
+
 # --- Document processing ---
 pypdf                     # PDF loading and text extraction
 ocrmypdf                  # OCR for scanned/image-only PDFs (also requires Tesseract on PATH)
