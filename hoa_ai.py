@@ -1,4 +1,5 @@
 import os
+import json
 import gradio as gr
 from dotenv import load_dotenv
 from langchain_community.document_loaders import PyPDFLoader
@@ -12,6 +13,7 @@ load_dotenv()
 
 DOCS_FOLDER = "documents"
 VECTORDB_FOLDER = "vectordb"
+VECTORDB_CONFIG = "vectordb_config.json"
 
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 GROQ_MODEL = os.getenv("GROQ_MODEL")
@@ -28,6 +30,22 @@ if not GROQ_API_KEY:
 def build_vectordb():
     if os.path.exists(VECTORDB_FOLDER) and os.listdir(VECTORDB_FOLDER):
         print("Vector database already exists, loading...")
+        if os.path.exists(VECTORDB_CONFIG):
+            with open(VECTORDB_CONFIG) as f:
+                stored = json.load(f)
+            stored_model = stored.get("embedding_model")
+            if stored_model != EMBEDDING_MODEL:
+                raise ValueError(
+                    f"Embedding model mismatch!\n"
+                    f"  vectordb was built with: {stored_model}\n"
+                    f"  .env currently specifies: {EMBEDDING_MODEL}\n"
+                    f"  Fix: delete the vectordb/ folder and restart to rebuild with the new model."
+                )
+        else:
+            print(
+                "WARNING: vectordb_config.json not found. Cannot verify embedding model compatibility.\n"
+                "  If you recently changed EMBEDDING_MODEL in .env, delete vectordb/ and restart to rebuild."
+            )
         embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
         return Chroma(persist_directory=VECTORDB_FOLDER, embedding_function=embeddings)
 
@@ -49,6 +67,11 @@ def build_vectordb():
     embeddings = HuggingFaceEmbeddings(model_name=EMBEDDING_MODEL)
     vectordb = Chroma.from_documents(chunks, embeddings, persist_directory=VECTORDB_FOLDER)
     print("Vector database built and saved.")
+
+    with open(VECTORDB_CONFIG, "w") as f:
+        json.dump({"embedding_model": EMBEDDING_MODEL}, f)
+    print(f"Saved vectordb config (model: {EMBEDDING_MODEL})")
+
     return vectordb
 
 
