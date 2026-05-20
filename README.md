@@ -138,14 +138,6 @@ See [SECURITY.md](SECURITY.md) for full details on secret management, data handl
 
 ---
 
-## Roadmap
-
-- [ ] Vector database model mismatch detection — warn on startup if `EMBEDDING_MODEL` differs from the model used to build the existing database
-- [ ] `requirements.txt` with pinned dependencies
-- [ ] Support for additional document formats beyond PDF
-
----
-
 ## License
 
 This project is provided for personal and portfolio use. Governing documents ingested by this system remain the property of the respective HOA and are not included in this repository.
