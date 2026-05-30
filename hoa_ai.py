@@ -21,6 +21,7 @@ EMBEDDING_MODEL = os.getenv("EMBEDDING_MODEL")
 CHUNK_SIZE = int(os.getenv("CHUNK_SIZE"))      # Recommended: 1000
 CHUNK_OVERLAP = int(os.getenv("CHUNK_OVERLAP")) # Recommended: 200
 RETRIEVER_K = int(os.getenv("RETRIEVER_K"))     # Recommended: 12
+HOA_DISPLAY_NAME = os.getenv("HOA_DISPLAY_NAME", "HOA Assistant")
 
 if not GROQ_API_KEY:
     raise ValueError("GROQ_API_KEY is not set. Add it to your .env file.")
@@ -165,8 +166,8 @@ Answer:"""
 
 
 # --- Gradio UI ---
-with gr.Blocks(title="HOA Assistant") as app:
-    gr.Markdown("# 🏘️ HOA Assistant")
+with gr.Blocks(title=HOA_DISPLAY_NAME) as app:
+    gr.Markdown(f"# 🏘️ {HOA_DISPLAY_NAME}")
     gr.Markdown("Ask any question about the HOA governing documents. Answers are based solely on official HOA documents.")
 
     chatbot = gr.Chatbot(height=500)
